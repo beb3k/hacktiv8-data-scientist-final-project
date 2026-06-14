@@ -28,4 +28,4 @@ Thumbs.db
 .streamlit/secrets.toml
 
 # Reasonix
-# reasonix.toml
+reasonix.toml
