@@ -79,11 +79,14 @@ if prompt := st.chat_input("Paste your lab results or ask a question..."):
     with st.chat_message("user"):
         st.markdown(prompt)
 
-    # Get Gemini response
+    # Stream Responses
     with st.chat_message("assistant"):
-        with st.spinner("Analyzing..."):
-            response = st.session_state.chat.send_message(prompt)
-            st.markdown(response.text)
+        def stream_response():
+            for chunk in st.session_state.chat.send_message_stream(prompt):
+                if chunk.text:
+                    yield chunk.text
+
+        response = st.write_stream(stream_response())
 
     # Save assistant response
-    st.session_state.messages.append({"role": "assistant", "content": response.text})
+    st.session_state.messages.append({"role": "assistant", "content": response})
