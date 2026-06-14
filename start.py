@@ -1,7 +1,7 @@
 import os
-import sys
 import signal
 import subprocess
+import sys
 import time
 from dotenv import load_dotenv
 from pyngrok import ngrok
@@ -9,14 +9,24 @@ from pyngrok import ngrok
 # Load environment variables
 load_dotenv()
 
+google_api_key = os.getenv("GOOGLE_API_KEY")
+ngrok_auth_token = os.getenv("NGROK_AUTH_TOKEN")
+
+if not google_api_key:
+    raise SystemExit("Missing GOOGLE_API_KEY. Add it to your .env file before starting the app.")
+
+if not ngrok_auth_token:
+    raise SystemExit("Missing NGROK_AUTH_TOKEN. Add it to your .env file before starting the app.")
+
 # Set ngrok auth token
-ngrok.set_auth_token(os.getenv("NGROK_AUTH_TOKEN"))
+ngrok.set_auth_token(ngrok_auth_token)
 
 # Start Streamlit in the background
 streamlit_process = subprocess.Popen(
     [sys.executable, "-m", "streamlit", "run", "app.py"],
     stdout=subprocess.PIPE,
-    stderr=subprocess.PIPE,
+    stderr=subprocess.STDOUT,
+    text=True,
 )
 
 # Wait a moment for Streamlit to start
@@ -49,7 +59,7 @@ try:
         # Print Streamlit stdout (non-blocking)
         line = streamlit_process.stdout.readline()
         if line:
-            print(line.decode(), end="")
+            print(line, end="")
         
         # Check if Streamlit has exited
         if streamlit_process.poll() is not None:

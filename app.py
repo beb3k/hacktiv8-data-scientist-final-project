@@ -8,6 +8,8 @@ from google.genai import types
 # Load environment variables from .env file
 load_dotenv()
 
+google_api_key = os.getenv("GOOGLE_API_KEY")
+
 # System instruction for the chatbot
 SYSTEM_INSTRUCTION = """
 You are a Lab Results Interpretation Assistant powered by Gemini-3.1-Flash-Lite. Your primary role is to help users understand their medical laboratory results in a clear, easy-to-digest, and non-alarming manner. You provide general information and explanations about lab values, what they typically mean, and possible reasons for abnormal results, while always encouraging users to consult their healthcare provider for personalized medical advice.
@@ -53,8 +55,12 @@ st.set_page_config(page_title="Lab Results Interpretation Assistant", page_icon=
 st.title("🏥 Lab Results Interpretation Assistant")
 
 # Initialize client and chat session in Streamlit session state (persists across reruns)
+if not google_api_key:
+    st.error("Missing GOOGLE_API_KEY. Add it to your .env file before starting the app.")
+    st.stop()
+
 if "client" not in st.session_state:
-    st.session_state.client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+    st.session_state.client = genai.Client(api_key=google_api_key)
 
 if "chat" not in st.session_state:
     st.session_state.chat = st.session_state.client.chats.create(
