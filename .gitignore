@@ -1,0 +1,31 @@
+# Secrets
+.env
+
+# Virtual environment
+venv/
+.venv/
+__pycache__/
+
+# Python
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Reasonix
+# reasonix.toml

@@ -1,0 +1,4 @@
+streamlit
+pyngrok
+google-genai
+python-dotenv
